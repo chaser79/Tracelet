@@ -499,7 +499,15 @@ class TraceletHostApiImpl(
         // restarting the tracking pipeline. Safe no-op if the service isn't
         // running — LocationService only reposts when already promoted.
         try {
-            sdk.updateNotification()
+            // Android 16+: promote the notification to a Live Update when the
+            // system allows it; every other case reposts the SDK's own.
+            val promoted = try {
+                LiveUpdateNotifier.post(context, sdk.configManager, Build.VERSION.SDK_INT)
+            } catch (e: Exception) {
+                android.util.Log.w("TraceletHostApiImpl", "Live Update post failed, using the SDK notification", e)
+                false
+            }
+            if (!promoted) sdk.updateNotification()
             callback(Result.success(Unit))
         } catch (e: Exception) { callback(Result.failure(e)) }
     }

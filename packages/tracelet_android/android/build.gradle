@@ -50,6 +50,10 @@ android {
         // module via includeBuild during development.
         api("com.ikolvi:tracelet-sdk:3.8.10")
 
+        // Not exposed by the SDK's own (implementation) dependency; needed by
+        // LiveUpdateNotifier for the Android 16 promoted-notification APIs.
+        implementation("androidx.core:core-ktx:1.18.0")
+
         // Version floor for Play Services Location (see issue #263).
         //
         // Tracelet's bytecode targets the interface-based

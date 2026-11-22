@@ -8,6 +8,10 @@
       manifest merger.
     -->
 
+    <!-- Non-runtime permission that lets the tracking notification be promoted
+         to an Android 16 Live Update (see LiveUpdateNotifier). -->
+    <uses-permission android:name="android.permission.POST_PROMOTED_NOTIFICATIONS" />
+
     <application>
         <!-- Headless Dart execution service (Flutter-specific) -->
         <service

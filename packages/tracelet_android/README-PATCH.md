@@ -12,7 +12,7 @@ the iOS Live Activity):
 - `android/src/main/kotlin/com/ikolvi/tracelet/flutter/LiveUpdateNotifier.kt`
   (new): re-posts the foreground-service notification under the *same id* with
   `setRequestPromotedOngoing(true)`, a `BigTextStyle` body and a status-bar chip
-  (`setShortCriticalText` with the elapsed-time segment of the
+  (`setShortCriticalText` with the distance segment of the
   `time · distance · speed` status line, or a chronometer when
   `notificationShowTimer` + `notificationStartedAt` are set). It returns `false`
   — and the SDK's own notification is used — below API 36, when the system or

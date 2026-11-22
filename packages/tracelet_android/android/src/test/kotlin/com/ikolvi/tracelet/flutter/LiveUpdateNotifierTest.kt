@@ -18,14 +18,14 @@ internal class LiveUpdateNotifierTest {
     ) = LiveUpdateNotifier.canPromote(sdkInt, systemAllows, hasActions, priority, notificationId, title)
 
     @Test
-    fun chipText_isTheElapsedTimeSegmentOfAStatsLine() {
-        assertEquals("12:34", LiveUpdateNotifier.chipText("12:34 · 2.31 km · 5.2 km/h"))
+    fun chipText_isTheDistanceSegmentOfAStatsLine() {
+        assertEquals("2.31 km", LiveUpdateNotifier.chipText("12:34 · 2.31 km · 5.2 km/h"))
     }
 
     @Test
     fun chipText_isNullForPlainTextOrABlankFirstSegment() {
         assertNull(LiveUpdateNotifier.chipText("Tracking your session"))
-        assertNull(LiveUpdateNotifier.chipText(" · 2.31 km · 5.2 km/h"))
+        assertNull(LiveUpdateNotifier.chipText("12:34 ·  · 5.2 km/h"))
     }
 
     @Test

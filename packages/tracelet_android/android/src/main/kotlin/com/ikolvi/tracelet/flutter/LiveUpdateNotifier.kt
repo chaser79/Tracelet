@@ -32,11 +32,11 @@ internal object LiveUpdateNotifier {
     private const val MIN_SDK_INT = 36
     private const val IMPORTANCE_MIN_PRIORITY = -2
 
-    /** First segment of a "a · b · c" status line (the elapsed time), for the status-bar chip. */
+    /** Second segment of a "time · distance · speed" status line (the distance), for the status-bar chip. */
     internal fun chipText(text: String): String? =
         text.split(STATS_SEPARATOR)
-            .takeIf { it.size > 1 }
-            ?.first()
+            .takeIf { it.size > 2 }
+            ?.get(1)
             ?.trim()
             ?.takeIf { it.isNotEmpty() }
 
@@ -124,7 +124,7 @@ internal object LiveUpdateNotifier {
         }
 
         // Status-bar chip: a self-ticking timer when the app configured one (the
-        // iOS timer ticks itself the same way), otherwise the elapsed-time segment.
+        // iOS timer ticks itself the same way), otherwise the distance segment.
         val startedAt = config.getFgNotificationStartedAt()
         if (config.getFgNotificationShowTimer() && startedAt != null) {
             builder.setWhen(minOf(startedAt, now)).setShowWhen(true).setUsesChronometer(true)

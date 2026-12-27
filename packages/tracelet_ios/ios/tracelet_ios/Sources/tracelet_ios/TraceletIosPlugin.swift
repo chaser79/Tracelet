@@ -168,6 +168,9 @@ public class TraceletIosPlugin: NSObject, FlutterPlugin, DartSyncInterceptor {
             registrar.addApplicationDelegate(instance)
 
             TraceletSdk.shared.logger.debug("register: primary instance — SDK initialized, callbacks wired")
+            // app=background means iOS launched us; the `wake:` entry that
+            // follows says why.
+            TraceletLog.lifecycle("launch: app=\(TerminationSafeguardManager.appStateName)")
         } else {
             TraceletSdk.shared.logger.debug("register: secondary instance — skipping SDK init & callback wiring")
         }
@@ -213,6 +216,8 @@ public class TraceletIosPlugin: NSObject, FlutterPlugin, DartSyncInterceptor {
     ) -> Bool {
         let launchedForLocation = (launchOptions?[UIApplication.LaunchOptionsKey.location] as? Bool) == true
         TraceletSdk.shared.logger.debug("didFinishLaunchingWithOptions: launchedForLocation=\(launchedForLocation)")
+        let optionKeys = launchOptions?.keys.map { "\($0)" }.sorted() ?? []
+        TraceletLog.lifecycle("launch: options=\(optionKeys)")
         if launchedForLocation {
             TraceletSdk.shared.logger.debug("Killed-state relaunch detected — calling autoResumeTracking()")
             sdk.autoResumeTracking()

@@ -696,6 +696,8 @@ public final class TraceletSdk {
         }
         locationEngine.onRawGeofenceLocation = { [weak self] lat, lng, accuracy in
             guard let self = self else { return }
+            self.terminationSafeguardManager.noteFix(
+                latitude: lat, longitude: lng, accuracy: accuracy)
             self.geofenceManager.updateProximity(latitude: lat, longitude: lng)
             self.geofenceManager.evaluateHighAccuracyProximity(
                 latitude: lat, longitude: lng, accuracy: accuracy
@@ -2956,6 +2958,7 @@ public final class TraceletSdk {
         backgroundActivitySessionManager = BackgroundActivitySessionManager()
         serviceSessionManager = ServiceSessionManager()
         terminationSafeguardManager = TerminationSafeguardManager()
+        terminationSafeguardManager.onWakeFenceExit = { [weak self] in self?.handleWakeFenceExit() }
         periodicRefreshScheduler = PeriodicRefreshScheduler()
         periodicRefreshScheduler.registerTask()
         periodicRefreshScheduler.onWakeUp = { [weak self] in
@@ -3076,6 +3079,19 @@ public final class TraceletSdk {
                 self.backgroundActivitySessionManager.stop()
             }
         }
+    }
+
+    /// Leaving the wake fence means the device moved, whatever the committed
+    /// pace says. Without this a session relaunched while stationary would come
+    /// back with GPS off and never re-arm the fence.
+    private func handleWakeFenceExit() {
+        guard stateManager.enabled, stateManager.sessionTrackingMode == .continuous,
+              !stateManager.isMoving else { return }
+        // Before ready(), this is the pace its resume starts in.
+        stateManager.isMoving = true
+        guard isReady else { return }
+        changePace(true)
+        startBackgroundActivitySessionIfNeeded()
     }
 
     // MARK: - Private: Schedule
@@ -4190,6 +4206,7 @@ public final class TraceletSdk {
             preventSuspendManager.start()
             startBackgroundActivitySessionIfNeeded()
             serviceSessionManager.start()
+            terminationSafeguardManager.start()
 
         case .geofences:
             wireGeofenceLocationCallbacks(includeTripWaypoints: false)

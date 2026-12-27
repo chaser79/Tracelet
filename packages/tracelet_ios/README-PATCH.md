@@ -68,6 +68,12 @@ as it would be for the unpatched published package (see `.gitignore`).
    gives continuous tracking an extra relaunch trigger beyond whatever the
    main engine's own background modes provide.
 
+   It also keeps a 100 m **wake fence** around the last good fix, because a
+   significant change needs ~500 m. Leaving it relaunches the app sooner and
+   switches a stationary session back to moving. `GeofenceManager` ignores this
+   region (iOS shares regions across every `CLLocationManager`), and
+   `autoResumeTracking()` starts the safeguard too, not only `start()`.
+
 6. **`TraceletSDK/location/LiveActivityManager.swift`, pending refresh**:
    queues the latest `update` requested while a start is in flight and
    applies it once that start's activity exists. A live-stats refresh racing
@@ -83,6 +89,12 @@ as it would be for the unpatched published package (see `.gitignore`).
    `requestTokenRefresh` handler — so a 401 there was never refreshed.
    `requestFreshHeaders()` is deliberately left alone: it runs before every
    batch, and a headless token refresh per batch would be wrong.
+
+8. **Launch logging** (`TraceletIosPlugin.swift`,
+   `TerminationSafeguardManager.swift`): always-on lifecycle entries `launch:`
+   (app state and launch option keys) and `wake:` (fence exit, or a
+   significant-change fix with its age), so a bug report shows what relaunched
+   the app.
 
 The pure-Dart half lives in `packages/tracelet/lib/src/tracelet.dart`: the
 headless dispatcher awaits a `Future`-returning callback (pairs with patch 4).

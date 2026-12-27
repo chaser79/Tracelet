@@ -356,7 +356,9 @@ public final class GeofenceManager: NSObject, CLLocationManagerDelegate {
             persistKnownInside()
         }
         geofenceEvaluator.clear()
-        for region in locationManager.monitoredRegions {
+        // Regions are shared by every CLLocationManager in the app.
+        for region in locationManager.monitoredRegions
+        where region.identifier != TerminationSafeguardManager.wakeFenceIdentifier {
             locationManager.stopMonitoring(for: region)
         }
         return true
@@ -880,13 +882,20 @@ public final class GeofenceManager: NSObject, CLLocationManagerDelegate {
 
     // MARK: - CLLocationManagerDelegate — Geofence events
 
+    /// iOS reports every region in the app to every manager, so the SDK's own
+    /// wake fence arrives here too. It is not a geofence the app added.
+    private func geofenceRegion(_ region: CLRegion) -> CLCircularRegion? {
+        guard region.identifier != TerminationSafeguardManager.wakeFenceIdentifier else { return nil }
+        return region as? CLCircularRegion
+    }
+
     public func locationManager(_ manager: CLLocationManager, didEnterRegion region: CLRegion) {
-        guard let circular = region as? CLCircularRegion else { return }
+        guard let circular = geofenceRegion(region) else { return }
         handleTransition(region: circular, action: "ENTER")
     }
 
     public func locationManager(_ manager: CLLocationManager, didExitRegion region: CLRegion) {
-        guard let circular = region as? CLCircularRegion else { return }
+        guard let circular = geofenceRegion(region) else { return }
         handleTransition(region: circular, action: "EXIT")
 
         // KnockOut mode: auto-remove after EXIT
@@ -896,7 +905,7 @@ public final class GeofenceManager: NSObject, CLLocationManagerDelegate {
     }
 
     public func locationManager(_ manager: CLLocationManager, didDetermineState state: CLRegionState, for region: CLRegion) {
-        guard let circular = region as? CLCircularRegion else { return }
+        guard let circular = geofenceRegion(region) else { return }
         if state == .inside && configManager.getGeofenceInitialTriggerEntry() {
             handleTransition(region: circular, action: "ENTER")
         }

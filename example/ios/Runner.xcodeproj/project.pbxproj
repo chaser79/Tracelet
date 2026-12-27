@@ -25,6 +25,7 @@
 		97C147011CF9000F007C117D /* LaunchScreen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 97C146FF1CF9000F007C117D /* LaunchScreen.storyboard */; };
 		A1B2C3D4E5F60001AABBCC01 /* PeriodicRefreshSchedulerTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1B2C3D4E5F60002AABBCC01 /* PeriodicRefreshSchedulerTests.swift */; };
 		A1B2C3D4E5F60003AABBCC01 /* AutoResumeTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1B2C3D4E5F60004AABBCC01 /* AutoResumeTests.swift */; };
+		A1B2C3D4E5F60003AABBCC02 /* WakeFenceTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1B2C3D4E5F60004AABBCC02 /* WakeFenceTests.swift */; };
 		A2B3C4D5E6F70001AABB0001 /* ParityGapTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A2B3C4D5E6F70002AABB0001 /* ParityGapTests.swift */; };
 		B1A2C3D4E5F60001BBCCDD01 /* PrivacyZoneManagerTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = B1A2C3D4E5F60002BBCCDD01 /* PrivacyZoneManagerTests.swift */; };
 		B1A2C3D4E5F60003BBCCDD01 /* ConfigManagerPrivacyZoneTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = B1A2C3D4E5F60004BBCCDD01 /* ConfigManagerPrivacyZoneTests.swift */; };
@@ -110,6 +111,7 @@
 		97C147021CF9000F007C117D /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
 		A1B2C3D4E5F60002AABBCC01 /* PeriodicRefreshSchedulerTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PeriodicRefreshSchedulerTests.swift; sourceTree = "<group>"; };
 		A1B2C3D4E5F60004AABBCC01 /* AutoResumeTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AutoResumeTests.swift; sourceTree = "<group>"; };
+		A1B2C3D4E5F60004AABBCC02 /* WakeFenceTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WakeFenceTests.swift; sourceTree = "<group>"; };
 		A2B3C4D5E6F70002AABB0001 /* ParityGapTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ParityGapTests.swift; sourceTree = "<group>"; };
 		B1A2C3D4E5F60002BBCCDD01 /* PrivacyZoneManagerTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PrivacyZoneManagerTests.swift; sourceTree = "<group>"; };
 		B1A2C3D4E5F60004BBCCDD01 /* ConfigManagerPrivacyZoneTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ConfigManagerPrivacyZoneTests.swift; sourceTree = "<group>"; };
@@ -186,6 +188,7 @@
 				331C807B294A618700263BE5 /* RunnerTests.swift */,
 				A1B2C3D4E5F60002AABBCC01 /* PeriodicRefreshSchedulerTests.swift */,
 				A1B2C3D4E5F60004AABBCC01 /* AutoResumeTests.swift */,
+				A1B2C3D4E5F60004AABBCC02 /* WakeFenceTests.swift */,
 				B1A2C3D4E5F60002BBCCDD01 /* PrivacyZoneManagerTests.swift */,
 				B1A2C3D4E5F60004BBCCDD01 /* ConfigManagerPrivacyZoneTests.swift */,
 				E1F2A3B4C5D60002EEFFAA01 /* ConfigManagerHttpTests.swift */,
@@ -507,6 +510,7 @@
 				331C808B294A63AB00263BE5 /* RunnerTests.swift in Sources */,
 				A1B2C3D4E5F60001AABBCC01 /* PeriodicRefreshSchedulerTests.swift in Sources */,
 				A1B2C3D4E5F60003AABBCC01 /* AutoResumeTests.swift in Sources */,
+				A1B2C3D4E5F60003AABBCC02 /* WakeFenceTests.swift in Sources */,
 				B1A2C3D4E5F60001BBCCDD01 /* PrivacyZoneManagerTests.swift in Sources */,
 				B1A2C3D4E5F60003BBCCDD01 /* ConfigManagerPrivacyZoneTests.swift in Sources */,
 				E1F2A3B4C5D60001EEFFAA01 /* ConfigManagerHttpTests.swift in Sources */,
